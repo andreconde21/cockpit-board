@@ -1,6 +1,8 @@
 import { TFile } from "obsidian";
 
 export interface CardFrontmatter {
+  /** herdr terminal working on this card, e.g. "t39" or "dev/t33" */
+  agent?: string;
   status?: string;
   due?: string;
   time?: string;
@@ -162,6 +164,8 @@ export interface CardData {
   pomodoros: number;
   source: string;
   labels: string[];
+  /** herdr terminal working on the card ("" = none) */
+  agent: string;
   order: number | null;
   checkedCount: number;
   totalChecks: number;

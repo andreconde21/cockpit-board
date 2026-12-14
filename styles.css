@@ -1678,3 +1678,10 @@ body.is-mobile.is-mobile .cockpit-cal-day-header {
   font-family: var(--font-monospace);
   font-size: var(--font-ui-smaller);
 }
+
+/* Agent working on the card: click opens it in Herdr */
+.cockpit-agent-pill {
+  cursor: pointer;
+  color: var(--text-accent);
+}
+.cockpit-agent-pill:hover { text-decoration: underline; }

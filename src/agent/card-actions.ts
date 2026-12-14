@@ -5,6 +5,7 @@ import type { AgentProfile } from "../types";
 import { isInFolder } from "../vault-helpers";
 import { REF_FORMAT_NAMES, availableFormats, formatReference, type RefFormat } from "./context";
 import { cardIdOf } from "./card-id";
+import { agentAddress, openAgent } from "./open-agent";
 import { LaunchDialog, cardCwd, runLaunch } from "./launch-dialog";
 import { localAvailability, renderPrompt } from "./launcher";
 
@@ -41,6 +42,12 @@ export class CardActions {
 
   /** Copy and agent items for one card. */
   addCardItems(menu: Menu, file: TFile): void {
+    const agent = agentAddress(this.app.metadataCache.getFileCache(file)?.frontmatter?.agent);
+    if (agent) {
+      menu.addItem((i) => i.setTitle(`Open agent ${agent}`).setIcon("terminal-square")
+        .onClick(() => openAgent(agent)));
+      menu.addSeparator();
+    }
     this.addCopyItems(menu, file);
     this.addAgentItems(menu, file);
   }
