@@ -20,6 +20,7 @@ import type CockpitBoardPlugin from "./CockpitBoardPlugin";
 import { getMarkdownFiles, isInFolder } from "./vault-helpers";
 import { nextDerivedPath, type DerivedSuffix } from "./card-naming";
 import { ensureCardId, resetCopiedId } from "./agent/card-id";
+import { RouterPanel } from "./router/RouterPanel";
 
 export class CockpitBoardView extends ItemView {
   plugin: CockpitBoardPlugin;
@@ -34,6 +35,8 @@ export class CockpitBoardView extends ItemView {
   private _mobileDefaultApplied = false;
   showArchive = false;
   showCalendar = false;
+  showRouter = false;
+  private router: RouterPanel | null = null;
   calendarMode: "week" | "month" | "year" = "week";
   calendarDate = new Date();
   allCards: CardData[] | null = null;
@@ -65,6 +68,10 @@ export class CockpitBoardView extends ItemView {
   async onOpen(): Promise<void> {
     this.containerEl.addClass("cockpit-board-container");
     await this.render();
+    // Router view: refresh every 30 s while it is on screen.
+    this.registerInterval(window.setInterval(() => {
+      if (this.showRouter && this.router?.mounted && this.containerEl.isShown()) void this.router.refresh();
+    }, 30000));
     // Only changes under the tasks or archive folder can alter the board;
     // a re-render reads every card file, so edits elsewhere in the vault
     // must not trigger one.
@@ -314,6 +321,7 @@ export class CockpitBoardView extends ItemView {
       archiveBtn.addEventListener("click", () => {
         this.showArchive = !this.showArchive;
         this.showCalendar = false;
+        this.showRouter = false;
         void this.render();
       });
     }
@@ -327,13 +335,34 @@ export class CockpitBoardView extends ItemView {
     calBtn.addEventListener("click", () => {
       this.showCalendar = !this.showCalendar;
       this.showArchive = false;
+      this.showRouter = false;
       void this.render();
     });
+
+    // Router toggle (desktop, opt-in): inbound-router status and switches
+    const routerOn = this.routerAvailable();
+    if (!routerOn) this.showRouter = false;
+    if (routerOn) {
+      const routerBtn = header.createEl("button", {
+        cls: `clickable-icon cockpit-archive-btn ${this.showRouter ? "cockpit-archive-active" : ""}`,
+        attr: { "aria-label": "Router" },
+      });
+      routerBtn.textContent = this.showRouter ? "\uD83D\uDCE5 Board" : "\uD83D\uDCE5 Router";
+      routerBtn.addEventListener("click", () => {
+        this.showRouter = !this.showRouter;
+        this.showArchive = false;
+        this.showCalendar = false;
+        void this.render();
+      });
+    }
 
     // Refresh button — using Obsidian setIcon (no innerHTML)
     const refreshBtn = header.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "Refresh" } });
     setIcon(refreshBtn, "refresh-cw");
-    refreshBtn.addEventListener("click", () => { void this.render(); });
+    refreshBtn.addEventListener("click", () => {
+      if (this.showRouter) void this.getRouter().refresh();
+      void this.render();
+    });
 
     // Focus mode toggle
     const focusBtn = header.createEl("button", {
@@ -346,6 +375,12 @@ export class CockpitBoardView extends ItemView {
       void this.render();
       this.toast(this.focusMode ? "Focus mode: Today + In Progress" : "Focus mode off");
     });
+
+    this.router?.unmount();
+    if (this.showRouter) {
+      this.getRouter().mount(contentEl);
+      return;
+    }
 
     if (this.showArchive) {
       renderArchiveSearch(contentEl, this.getArchiveContext());
@@ -928,6 +963,22 @@ export class CockpitBoardView extends ItemView {
       },
       render: () => this.render(),
     };
+  }
+
+  private routerAvailable(): boolean {
+    return Platform.isDesktopApp && this.settings.routerEnabled && !this.isMobile;
+  }
+
+  private getRouter(): RouterPanel {
+    if (!this.router) {
+      this.router = new RouterPanel({
+        app: this.app,
+        cliPath: () => this.settings.routerCliPath,
+        tasksFolder: () => this.settings.folder,
+        openCard: (file) => { void this.openCard({ file, displayTitle: file.basename }); },
+      });
+    }
+    return this.router;
   }
 
   private getArchiveContext(): ArchiveContext {

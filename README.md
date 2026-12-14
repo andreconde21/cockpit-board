@@ -21,6 +21,7 @@ A dynamic Kanban board for [Obsidian](https://obsidian.md) driven by frontmatter
 - **Copy card references** — Right-click a card to copy its ID, path, links or a ready-to-paste context block
 - **Card IDs** — Optional short IDs (`CB-12`) for every card, and a link that opens a card on the board
 - **Start an agent on a card** — Opt-in, desktop: start Claude Code, Codex or another coding agent with the card as its task, on this computer or a remote machine, in herdr, a new terminal or tmux
+- **Router view** — Opt-in, desktop: status and on/off switches for [inbound-router](#router-view-inbound-router), which turns new mail and chat messages into triage cards
 
 ## Installation
 
@@ -143,6 +144,31 @@ obsidian://cockpit-board?vault=MyVault&card=Tasks/fix-login.md
 ```
 
 `card` is an ID, a file name, or a vault path.
+
+## Router view (inbound-router)
+
+Opt-in, desktop only. For people who run the `inbound-router` CLI (new email
+and chat messages become triage cards in the tasks folder). Turn it on in
+*Settings > Inbound router > Router view* and set the CLI path (default
+`~/Projects/inbound-router/bin/inbound-router`). The board header then has a
+**Router** button, next to Archive and Calendar, that shows:
+
+- **Status bar**: the master switch (on/off; off also stops the timer), Live
+  or Preview (`dry_run`), actions on/off, the systemd timer with its next run,
+  and **Run now**.
+- **Sources**: on/off per source, last checkpoint, last-24h counts.
+- **Routes**: name, project, matchers, notify target, enrich, on/off.
+- **Recent activity**: time, source, project, kind, status and the card file
+  name; click a row to open the card.
+- **Open config file**: opens `config.toml` in your system editor.
+
+The config file is the source of truth. The view reads
+`inbound-router status --json` (on open, every 30 seconds and after each
+change) and every switch runs `inbound-router set <key> <value>` (or
+`inbound-router on|off` for the master switch), which edits that one line of
+the file and validates it; errors show inline. Going live, turning actions on
+and turning the router off ask for confirmation first. Off: no process is
+started.
 
 ## Phone Reminders (ntfy)
 

@@ -1,4 +1,4 @@
-import { App, Notice, PluginSettingTab, Setting, TFile } from "obsidian";
+import { App, Notice, Platform, PluginSettingTab, Setting, TFile } from "obsidian";
 import type { SettingDefinition, SettingDefinitionItem, SettingDefinitionPage } from "obsidian";
 import { DEFAULT_COLUMNS } from "./constants";
 import type CockpitBoardPlugin from "./CockpitBoardPlugin";
@@ -208,6 +208,7 @@ export class CockpitBoardSettingTab extends PluginSettingTab {
         ],
       },
       this.phoneRemindersGroup(),
+      ...this.routerGroup(),
       {
         type: "group",
         heading: "Auto-archive",
@@ -265,6 +266,26 @@ export class CockpitBoardSettingTab extends PluginSettingTab {
         ],
       },
     ];
+  }
+
+  /** Inbound router view (desktop): the switch and the CLI path. */
+  private routerGroup(): SettingDefinitionItem[] {
+    if (!Platform.isDesktopApp) return [];
+    const s = this.plugin.settings;
+    return [{
+      type: "group",
+      heading: "Inbound router",
+      items: [
+        this.toggleField("Router view",
+          "Adds a Router button to the board header. It shows the inbound-router status and flips its switches, sources and routes by running the inbound-router CLI, which edits its own config file. Off: no process is started.",
+          () => s.routerEnabled, v => { s.routerEnabled = v; }, true, () => this.plugin.refreshBoard()),
+        {
+          ...this.textField("Router CLI path", "The inbound-router program. A leading ~ is your home folder.",
+            () => s.routerCliPath, v => { s.routerCliPath = v.trim(); }, "~/Projects/inbound-router/bin/inbound-router"),
+          visible: () => s.routerEnabled,
+        },
+      ],
+    }];
   }
 
   /** Phone reminders through an ntfy server. */
