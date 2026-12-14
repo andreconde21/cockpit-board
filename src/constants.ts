@@ -64,6 +64,8 @@ export const DEFAULT_SETTINGS: CockpitBoardSettings = {
   machineOverrides: {},
   manualMachines: [],
   agentRecordRuns: true,
+  routerEnabled: false,
+  routerCliPath: "~/Projects/inbound-router/bin/inbound-router",
 };
 
 /** Agent presets offered when adding a profile. None bypasses permissions. */

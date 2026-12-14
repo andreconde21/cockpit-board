@@ -96,6 +96,10 @@ export interface CockpitBoardSettings {
   /** Machines added by hand (SSH alias or user@host). */
   manualMachines: string[];
   agentRecordRuns: boolean;
+  /** Desktop: show the Router view for the inbound-router CLI. Off: no process started. */
+  routerEnabled: boolean;
+  /** Path to the inbound-router CLI; a leading ~ is the home folder. */
+  routerCliPath: string;
 }
 
 export type SessionMode = "herdr" | "terminal" | "tmux";

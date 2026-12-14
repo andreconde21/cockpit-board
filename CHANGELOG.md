@@ -11,6 +11,16 @@ cutting the release.
 
 ## [Unreleased]
 
+### Added
+
+- Router view (opt-in, desktop): a **Router** button next to Archive and
+  Calendar shows the inbound-router status (master switch, live/preview,
+  actions, timer and next run, sources with checkpoints and 24h counts,
+  routes, recent activity) and flips its switches through the
+  `inbound-router` CLI, which edits its config file in place. Run now, open
+  the config file, click an activity row to open its card. Settings:
+  *Inbound router > Router view* and the CLI path.
+
 ## [1.5.3] - 2026-10-17
 
 ### Fixed

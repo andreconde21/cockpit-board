@@ -737,6 +737,206 @@ body.is-mobile.is-mobile .cockpit-mobile-column-area .cockpit-column.cockpit-col
   opacity: 1;
 }
 
+/* ── Router (inbound-router) ──────────────────────────────── */
+
+.cockpit-router-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  font-size: 0.82rem;
+}
+
+.cockpit-router-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+
+.cockpit-router-status.cockpit-router-status-off {
+  border-color: var(--color-red);
+}
+
+.cockpit-router-master {
+  padding-right: 12px;
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.cockpit-router-master-label {
+  font-weight: 700;
+}
+
+.cockpit-router-note {
+  margin-top: 6px;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  border-left: 3px solid var(--color-orange);
+}
+
+.cockpit-router-switch,
+.cockpit-router-timer,
+.cockpit-router-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cockpit-router-actions {
+  margin-left: auto;
+}
+
+.cockpit-router-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cockpit-router-badge-live {
+  background: rgba(var(--color-green-rgb), 0.2);
+  color: var(--color-green);
+}
+
+.cockpit-router-badge-preview {
+  background: rgba(var(--color-orange-rgb), 0.2);
+  color: var(--color-orange);
+}
+
+.cockpit-router-badge-off {
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+.cockpit-router-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cockpit-router-dot-ok {
+  background: var(--color-green);
+}
+
+.cockpit-router-dot-off {
+  background: var(--color-red);
+}
+
+.cockpit-router-section {
+  margin-top: 14px;
+}
+
+.cockpit-router-section h3 {
+  font-size: 0.85rem;
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cockpit-router-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cockpit-router-source {
+  display: grid;
+  grid-template-columns: 110px auto 170px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.cockpit-router-source-name {
+  font-weight: 600;
+}
+
+.cockpit-router-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cockpit-router-table th {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cockpit-router-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  vertical-align: middle;
+}
+
+.cockpit-router-table .cockpit-router-matchers {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-monospace);
+  font-size: 0.75rem;
+}
+
+.cockpit-router-table .cockpit-router-card {
+  font-family: var(--font-monospace);
+  font-size: 0.75rem;
+}
+
+.cockpit-router-clickable {
+  cursor: pointer;
+}
+
+.cockpit-router-clickable:hover {
+  background: var(--background-modifier-hover);
+}
+
+.cockpit-router-disabled > :not(.checkbox-container):not(:has(.checkbox-container)) {
+  opacity: 0.5;
+}
+
+.cockpit-router-muted {
+  color: var(--text-muted);
+}
+
+.cockpit-router-counts {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.cockpit-router-error,
+.cockpit-router-table .cockpit-router-error {
+  color: var(--text-error);
+  font-size: 0.78rem;
+  padding: 4px 8px;
+}
+
+.cockpit-router-error-text {
+  color: var(--text-error);
+}
+
+.cockpit-router-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
 /* ── Archive Search ───────────────────────────────────────── */
 
 .cockpit-archive-container {

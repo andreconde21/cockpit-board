@@ -4,8 +4,11 @@ export class ConfirmModal extends Modal {
   private message: string;
   private onConfirm: () => void;
 
-  constructor(app: App, message: string, onConfirm: () => void) {
+  private confirmLabel: string;
+
+  constructor(app: App, message: string, onConfirm: () => void, confirmLabel = "Delete") {
     super(app);
+    this.confirmLabel = confirmLabel;
     this.message = message;
     this.onConfirm = onConfirm;
   }
@@ -18,7 +21,7 @@ export class ConfirmModal extends Modal {
     const cancelBtn = btnRow.createEl("button", { text: "Cancel" });
     cancelBtn.addEventListener("click", () => this.close());
 
-    const confirmBtn = btnRow.createEl("button", { text: "Delete", cls: "mod-warning" });
+    const confirmBtn = btnRow.createEl("button", { text: this.confirmLabel, cls: "mod-warning" });
     confirmBtn.addEventListener("click", () => {
       this.close();
       this.onConfirm();

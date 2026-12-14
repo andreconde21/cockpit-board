@@ -530,6 +530,12 @@ export default class CockpitBoardPlugin extends Plugin {
     }
   }
 
+  /** Re-render the open board (e.g. after a setting that changes its header). */
+  refreshBoard(): void {
+    const leaf = this.app.workspace.getLeavesOfType(VIEW_TYPE)[0];
+    if (leaf?.view) void (leaf.view as CockpitBoardView).render();
+  }
+
   async saveSettings(): Promise<void> {
     const data = ((await this.loadData()) as Record<string, unknown> | null) || {};
     const dismissed = data._dismissedRecurring as Record<string, string> | undefined;
