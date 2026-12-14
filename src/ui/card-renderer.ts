@@ -1,5 +1,6 @@
 import { App, Menu, TFile } from "obsidian";
 import { ConfirmModal } from "./confirm-modal";
+import { openAgent } from "../agent/open-agent";
 import type { CardActions } from "../agent/card-actions";
 import type { CardData, CardFrontmatter, ColumnConfig, CockpitBoardSettings, TimerData } from "../types";
 import { getTomorrow, datePillClass, formatDueDisplay, getLabelColor, formatDateLocal, nextWeekStr } from "./dom-helpers";
@@ -155,6 +156,17 @@ function buildCardMeta(card: CardData, ctx: CardRendererContext, isInToday: bool
       metaEl.appendChild(span);
       hasContent = true;
     }
+  }
+
+  // Agent working on the card: click jumps to it in Herdr
+  if (card.agent) {
+    const agentSpan = createSpan();
+    agentSpan.className = "cockpit-meta-icon cockpit-agent-pill";
+    agentSpan.textContent = `\u25B6 ${card.agent.split("/").pop()}`;
+    agentSpan.setAttribute("aria-label", `Open agent ${card.agent} in Herdr`);
+    agentSpan.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAgent(card.agent); });
+    metaEl.appendChild(agentSpan);
+    hasContent = true;
   }
 
   // Description indicator

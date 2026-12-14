@@ -1,3 +1,4 @@
+import { agentAddress } from "./agent/open-agent";
 import { TFile } from "obsidian";
 import type { CardData, CardFrontmatter, ColumnConfig } from "./types";
 import { resolveColumn } from "./rule-engine";
@@ -16,6 +17,7 @@ export class CockpitCard implements CardData {
   pomodoros: number;
   source: string;
   labels: string[];
+  agent: string;
   order: number | null;
   checkedCount: number;
   totalChecks: number;
@@ -36,6 +38,7 @@ export class CockpitCard implements CardData {
     this.pomodoros = fm.pomodoros ? Number(fm.pomodoros) : 0;
     this.source = fmStr(fm.source);
     this.labels = Array.isArray(fm.labels) ? fm.labels.filter(Boolean) : [];
+    this.agent = agentAddress(fm.agent);
     const orderMatch = content.match(/^order:\s*(\d+)/m);
     this.order = orderMatch ? Number(orderMatch[1]) : (fm.order != null ? Number(fm.order) : null);
     this.checkedCount = (content.match(/^- \[x\]/gm) || []).length;
