@@ -1,4 +1,4 @@
-import { App, Notice, Platform, PluginSettingTab, Setting, TFile } from "obsidian";
+import { App, Notice, PluginSettingTab, Setting, TFile } from "obsidian";
 import type { SettingDefinition, SettingDefinitionItem, SettingDefinitionPage } from "obsidian";
 import { DEFAULT_COLUMNS } from "./constants";
 import type CockpitBoardPlugin from "./CockpitBoardPlugin";
